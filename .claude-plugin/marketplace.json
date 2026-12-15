@@ -1,0 +1,15 @@
+{
+  "name": "claw-messenger",
+  "owner": {
+    "name": "Claw Messenger",
+    "url": "https://www.clawmessenger.com"
+  },
+  "plugins": [
+    {
+      "name": "claw-messenger",
+      "source": "./",
+      "description": "Let your coding agent text you or a contact and read the reply, over iMessage, RCS and SMS."
+    }
+  ],
+  "description": "Claw Messenger plugins for Claude Code: text a person from your agent and read the reply."
+}

@@ -1,0 +1,10 @@
+{
+  "name": "claw-messenger",
+  "version": "1.0.0",
+  "description": "Let your coding agent text you or a contact and read the reply, over iMessage, RCS and SMS. No Mac needed.",
+  "author": { "name": "Claw Messenger", "url": "https://www.clawmessenger.com" },
+  "homepage": "https://www.clawmessenger.com/mcp",
+  "repository": "https://github.com/tin-computer/imessage-with-no-mac",
+  "license": "MIT",
+  "keywords": ["imessage", "sms", "rcs", "mcp", "notifications", "text-message"]
+}

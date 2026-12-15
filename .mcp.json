@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "claw-messenger": {
+      "command": "npx",
+      "args": ["-y", "@emotion-machine/claw-messenger-mcp"],
+      "env": { "CLAW_MESSENGER_API_KEY": "${CLAW_MESSENGER_API_KEY:-}" }
+    }
+  }
+}

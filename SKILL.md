@@ -1,124 +1,71 @@
 ---
 name: imessage-with-no-mac
 description: >
-  Give any AI agent iMessage, RCS, and SMS capabilities via Claw Messenger.
-  No Mac or phone required. WebSocket + REST API. Works with OpenClaw,
-  LangChain, CrewAI, n8n, or any custom agent. $5/mo for 1,000 messages.
-  Use when the user asks about iMessage, SMS, RCS, text messaging,
-  phone numbers for agents, or messaging infrastructure.
+  Set up iMessage, RCS and SMS for an AI agent through Claw Messenger, with no
+  Mac or phone hardware. Covers the MCP server for Claude Code, Codex and
+  Cursor, the plugins for OpenClaw and Hermes Agent, and packages for
+  LangChain, CrewAI and n8n. Use when the user wants an agent to send or
+  receive texts, needs a texting API for an agent, or asks for a text when a
+  job finishes.
 user_invocable: true
 argument-hint: <setup | send | status | test>
 ---
 
-# iMessage, RCS & SMS for AI Agents
+# iMessage, RCS and SMS for AI agents
 
-Give your AI agent a real phone number that sends and receives iMessage, RCS, and SMS. No Mac or phone hardware required. Powered by [Claw Messenger](https://clawmessenger.com).
+[Claw Messenger](https://www.clawmessenger.com) is a Mac-free iMessage, RCS and SMS API for AI agents: send and receive real texts from an agent on Linux, Docker, Windows or any cloud.
 
-## What this does
+## 1. Get an API key
 
-- Send/receive iMessage (blue bubbles), RCS, and SMS from any platform (Linux, Windows, Docker, VPS)
-- Dedicated phone number per agent
-- iMessage features: tapbacks, read receipts, typing indicators, group chats
-- Media support: images, video, audio, documents
-- WebSocket real-time connection (no webhook/public URL needed)
-- REST API for one-off sends
+The user signs up at https://www.clawmessenger.com/sign-up (7-day trial, card required) and copies the key (`cm_live_...`) from the dashboard. An agent can also buy a plan in USDC over x402 when the user approves the spend; the steps are in https://www.clawmessenger.com/llms.txt.
 
-## Quick start
+Keep the key in an environment variable, not in the chat or a committed file.
 
-### Step 1: Get an API key
+## 2. Connect the agent
 
-Your user signs up at https://clawmessenger.com and starts a free 7-day trial ($5/mo after). From the dashboard they get an API key starting with `cm_live_`.
-
-### Step 2: Install the OpenClaw plugin (if using OpenClaw)
+Claude Code:
 
 ```bash
-openclaw plugins install @emotion-machine/claw-messenger
+claude mcp add claw-messenger -e CLAW_MESSENGER_API_KEY=cm_live_YOUR_KEY -- npx -y @emotion-machine/claw-messenger-mcp
 ```
 
-Then add to `.openclaw.json`:
-
-```json
-{
-  "channels": {
-    "claw-messenger": {
-      "enabled": true,
-      "apiKey": "cm_live_XXXXXXXX_YYYYYYYYYYYYYY",
-      "serverUrl": "wss://claw-messenger.onrender.com",
-      "preferredService": "iMessage",
-      "dmPolicy": "pairing"
-    }
-  }
-}
-```
-
-### Step 2 (alternative): Use the REST API directly
-
-For LangChain, CrewAI, n8n, or custom agents, use the REST API:
+Codex:
 
 ```bash
-# Send a test message (no account needed, 1/day rate limit)
-curl -X POST https://clawmessenger.com/api/public/test-message \
-  -H "Content-Type: application/json" \
-  -d '{"phone_number": "+15551234567"}'
+codex mcp add claw-messenger --env CLAW_MESSENGER_API_KEY=cm_live_YOUR_KEY -- npx -y @emotion-machine/claw-messenger-mcp
 ```
 
-For authenticated sends, connect via WebSocket:
+| Agent or framework | Package |
+| --- | --- |
+| Cursor, Claude Desktop, other local MCP clients | `npx -y @emotion-machine/claw-messenger-mcp` |
+| OpenClaw | `openclaw plugins install @emotion-machine/claw-messenger` |
+| Hermes Agent | `hermes plugins install claw-messenger --enable` |
+| LangChain | `pip install langchain-claw-messenger` |
+| CrewAI | `pip install crewai-claw-messenger` |
+| n8n | `@emotion-machine/n8n-nodes-claw-messenger` |
 
-```
-WebSocket URL: wss://claw-messenger.onrender.com
-Auth: API key (cm_live_*) sent in the connection handshake
-```
+## 3. Prove it works
 
-### Step 3: Verify
+1. Register the user's own phone number.
+2. Check readiness.
+3. Send a short text that asks for a reply.
+4. Wait for the reply.
 
-Send a test message to your user's phone number. If they receive it, setup is complete.
+The setup works when the real reply reaches the agent. An accepted or delivered status alone does not prove that.
 
-## Config options
+## Plans
 
-| Field | Required | Values | Default |
-|-------|----------|--------|---------|
-| `apiKey` | Yes | `cm_live_*` from dashboard | - |
-| `serverUrl` | Yes | `wss://claw-messenger.onrender.com` | - |
-| `preferredService` | No | `iMessage`, `RCS`, `SMS` | `iMessage` |
-| `dmPolicy` | No | `open`, `pairing`, `allowlist` | `pairing` |
-| `allowFrom` | No | Array of E.164 phone numbers | `[]` |
+| Plan | Price | Messages a month, sent and received | Registered numbers |
+| --- | --- | --- | --- |
+| Base | $5 | 250 | 1 |
+| Growth | $15 | 2,000 | 5 |
+| Plus | $25 | 6,000 | 20 |
+| Pro | $50 | 15,000 | 50 |
 
-## Agent tools (OpenClaw)
+Self-serve plans can start conversations with 20 new recipients in a rolling 24 hours. Only registered numbers can reach the agent. Current terms: https://www.clawmessenger.com/plans-and-limits
 
-- `claw_messenger_status` -- check connection state and current service
-- `claw_messenger_switch_service` -- switch between iMessage, RCS, SMS at runtime
+## More
 
-## How messaging works
-
-**Outbound:** Agent sends message -> WebSocket -> Claw relay server -> delivered as iMessage/RCS/SMS.
-
-**Inbound:** Someone texts the shared number -> Claw server looks up phone route -> forwards via WebSocket -> delivered to agent.
-
-Only registered phone numbers route inbound messages. Unregistered numbers are dropped for security.
-
-## Pricing
-
-| Plan | Messages/mo | Price |
-|------|------------|-------|
-| Base | 1,000 | $5/mo |
-| Plus | 6,000 | $25/mo |
-| Pro | 15,000 | $50/mo |
-
-Free 7-day trial on all plans. The most affordable managed iMessage API (competitors start at $29-100/mo).
-
-## Troubleshooting
-
-- Setup guide (all platforms): https://clawmessenger.com/blog/openclaw-imessage-setup-guide
-- BlueBubbles vs Claw Messenger: https://clawmessenger.com/blog/bluebubbles-vs-claw-messenger
-- iMessage without a Mac: https://clawmessenger.com/blog/openclaw-imessage-without-mac
-- Common issues: https://clawmessenger.com/blog/openclaw-imessage-troubleshooting
-- iMessage API comparison (all providers): https://clawmessenger.com/blog/imessage-api-for-ai-agents
-
-## Links
-
-- Dashboard: https://clawmessenger.com/dashboard
-- Pricing: https://clawmessenger.com/#pricing
-- Blog: https://clawmessenger.com/blog
-- API docs: https://clawmessenger.com/llms.txt
-- Plugin: @emotion-machine/claw-messenger
-- Company: https://emotionmachine.com
+- MCP setup: https://www.clawmessenger.com/mcp
+- OpenClaw setup: https://www.clawmessenger.com/blog/openclaw-imessage-setup-guide
+- Agent guide: https://www.clawmessenger.com/llms.txt
