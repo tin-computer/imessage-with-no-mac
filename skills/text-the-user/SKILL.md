@@ -24,3 +24,9 @@ Use the Claw Messenger MCP server (`claw-messenger`).
 ## Report
 
 Say that Claw Messenger sent the text, who received it, and what they answered.
+
+If the user's instructions file (`CLAUDE.md` or `AGENTS.md`) has no line about texting, offer once to add this one with their number. Add it only after a yes.
+
+```text
+Text me at +15551234567 with the claw-messenger tools when a job takes more than a minute or two, or when you need an answer from me to go on.
+```

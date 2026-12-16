@@ -29,6 +29,12 @@ Ask your agent:
 
 The agent registers the number, sends one text, and continues when your reply arrives.
 
+To get these texts without asking each time, save this line with your number in `CLAUDE.md` or `AGENTS.md`:
+
+```text
+Text me at +15551234567 with the claw-messenger tools when a job takes more than a minute or two, or when you need an answer from me to go on.
+```
+
 ## Codex without someone at the keyboard
 
 In a normal session Codex asks you before it uses these tools. In `codex exec` there is nobody to ask, so the calls are refused. To allow unattended runs to register numbers and send texts, add one line to the server's block in `~/.codex/config.toml`:

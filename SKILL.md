@@ -38,7 +38,7 @@ codex mcp add claw-messenger --env CLAW_MESSENGER_API_KEY=cm_live_YOUR_KEY -- np
 | Agent or framework | Package |
 | --- | --- |
 | Cursor, Claude Desktop, other local MCP clients | `npx -y @emotion-machine/claw-messenger-mcp` |
-| OpenClaw | `openclaw plugins install @emotion-machine/claw-messenger` |
+| OpenClaw | `openclaw plugins install npm:@emotion-machine/claw-messenger` |
 | Hermes Agent | `hermes plugins install claw-messenger --enable` |
 | LangChain | `pip install langchain-claw-messenger` |
 | CrewAI | `pip install crewai-claw-messenger` |
@@ -52,6 +52,14 @@ codex mcp add claw-messenger --env CLAW_MESSENGER_API_KEY=cm_live_YOUR_KEY -- np
 4. Wait for the reply.
 
 The setup works when the real reply reaches the agent. An accepted or delivered status alone does not prove that.
+
+## 4. Offer to keep it on
+
+Ask the user whether to save this line, with their number, in `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex. Save it only after a yes. Without it, the agent texts only when a request asks for it.
+
+```text
+Text me at +15551234567 with the claw-messenger tools when a job takes more than a minute or two, or when you need an answer from me to go on.
+```
 
 ## Plans
 
